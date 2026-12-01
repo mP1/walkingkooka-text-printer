@@ -18,13 +18,25 @@
 package walkingkooka.text.printer;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.ToStringTesting;
+import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.text.Indentation;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<IndentingPrinterSharedBasic> implements IndentingPrinterTesting2<IndentingPrinterSharedBasic>, walkingkooka.reflect.TypeNameTesting<IndentingPrinterSharedBasic> {
+final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<IndentingPrinterSharedBasic> implements IndentingPrinterTesting2<IndentingPrinterSharedBasic>,
+    TypeNameTesting<IndentingPrinterSharedBasic>,
+    ToStringTesting {
 
     private final static Indentation INDENTATION = Indentation.with(">");
+
+    @Test
+    public void testWithNullPrinterFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> this.createPrinter((Printer) null)
+        );
+    }
 
     @Test
     public void testPrintWithIndent() {
@@ -32,7 +44,11 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         final IndentingPrinterSharedBasic printer = this.createPrinter(printed);
         printer.indent();
         printer.print("line1");
-        this.checkEquals(">line1", printed.toString());
+
+        this.toStringAndCheck(
+            printed,
+            ">line1"
+        );
     }
 
     @Test
@@ -43,7 +59,11 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.indent();
         printer.print("after\n");
         printer.print("next");
-        this.checkEquals("beforeafter\n>next", printed.toString());
+
+        this.toStringAndCheck(
+            printed,
+            "beforeafter\n>next"
+        );
     }
 
     @Test
@@ -53,7 +73,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.indent();
         printer.print("line1\r");
         printer.print("line2\r");
-        this.checkEquals(">line1\r>line2\r", printed.toString());
+        this.checkEquals(
+            printed,
+            ">line1\r>line2\r"
+        );
     }
 
     @Test
@@ -63,7 +86,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.indent();
         printer.print("line1\n");
         printer.print("line2\n");
-        this.checkEquals(">line1\n>line2\n", printed.toString());
+        this.toStringAndCheck(
+            printed,
+            ">line1\n>line2\n"
+        );
     }
 
     @Test
@@ -73,7 +99,11 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.indent();
         printer.print("line1\r\n");
         printer.print("line2\r\n");
-        this.checkEquals(">line1\r\n>line2\r\n", printed.toString());
+
+        this.toStringAndCheck(
+            printed,
+            ">line1\r\n>line2\r\n"
+        );
     }
 
     @Test
@@ -86,10 +116,13 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.print("e2\n");
         printer.print("\n\n");
 
-        this.checkEquals(">line1\n" + // )
-            ">line2\n" + //
-            ">\n" + //
-            ">\n", printed.toString());
+        this.toStringAndCheck(
+            printed,
+            ">line1\n" + // )
+                ">line2\n" + //
+                ">\n" + //
+                ">\n"
+        );
     }
 
     @Test
@@ -101,8 +134,11 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.outdent();
         printer.print("line2");
 
-        this.checkEquals(">line1\n" + // )
-            "line2", printed.toString());
+        this.toStringAndCheck(
+            printed,
+            ">line1\n" + // )
+                "line2"
+        );
     }
 
     @Test
@@ -117,10 +153,14 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.print("line3\n");
         printer.outdent();
         printer.print("line4");
-        this.checkEquals(">line1\n" + // )
-            "line2\n" + //
-            ">line3\n" + //
-            "line4", printed.toString());
+
+        this.toStringAndCheck(
+            printed,
+            ">line1\n" + // )
+                "line2\n" + //
+                ">line3\n" + //
+                "line4"
+        );
     }
 
     @Test
@@ -132,7 +172,11 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.outdent();
         printer.print("after\n");
         printer.print("next");
-        this.checkEquals(">beforeafter\nnext", printed.toString());
+
+        this.toStringAndCheck(
+            printed,
+            ">beforeafter\nnext"
+        );
     }
 
     @Test
@@ -148,11 +192,15 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.print("line4\n");
         printer.outdent();
         printer.print("line5");
-        this.checkEquals(">line1\n" + //
-            ">>line2\n" + //
-            ">>line3\r" + //
-            ">line4\n" + //
-            "line5", printed.toString());
+
+        this.toStringAndCheck(
+            printed,
+            ">line1\n" + //
+                ">>line2\n" + //
+                ">>line3\r" + //
+                ">line4\n" + //
+                "line5"
+        );
     }
 
     @Test
@@ -166,9 +214,9 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.print("line3");
         printer.lineStart();
 
-        this.checkEquals(
-            "line1\nline2\nline3\n",
-            printed.toString()
+        this.toStringAndCheck(
+            printed,
+            "line1\nline2\nline3\n"
         );
     }
 
@@ -181,8 +229,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.lineStart();
         printer.print("line2");
 
-        this.checkEquals("line1" + LINE_ENDING + ">line2",
-            printed.toString());
+        this.toStringAndCheck(
+            printed,
+            "line1" + LINE_ENDING + ">line2"
+        );
     }
 
     @Test
@@ -194,8 +244,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.print(printer.lineEnding());
         printer.print("line2");
 
-        this.checkEquals("line1" + LINE_ENDING + ">line2",
-            printed.toString());
+        this.toStringAndCheck(
+            printed,
+            "line1" + LINE_ENDING + ">line2"
+        );
     }
 
     @Test
@@ -215,8 +267,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
 
         printer.print("line3");
 
-        this.checkEquals("line1" + LINE_ENDING + ">##line2" + LINE_ENDING + ">line3",
-            printed.toString());
+        this.toStringAndCheck(
+            printed,
+            "line1" + LINE_ENDING + ">##line2" + LINE_ENDING + ">line3"
+        );
     }
 
     @Test
@@ -239,11 +293,11 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer2.lineStart();
         printer2.print("line3");
 
-        this.checkEquals(
+        this.toStringAndCheck(
+            printed,
             "line1" + LINE_ENDING +
                 ">>line2" + LINE_ENDING +
-                "line3",
-            printed.toString()
+                "line3"
         );
     }
 
@@ -271,12 +325,12 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer2.lineStart();
         printer2.print("line3");
 
-        this.checkEquals(
+        this.toStringAndCheck(
+            printed,
             "line1" + LINE_ENDING +
                 ">>line2" + LINE_ENDING +
                 ">>line2b" + LINE_ENDING +
-                "line3",
-            printed.toString()
+                "line3"
         );
     }
 
@@ -304,31 +358,11 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
 
         printer.flush();
 
-        this.checkEquals(
+        this.toStringAndCheck(
+            printed,
             ">line1" + LINE_ENDING +
-                ">line2" + LINE_ENDING,
-            printed.toString()
+                ">line2" + LINE_ENDING
         );
-    }
-
-    @Test
-    public void testToString() {
-        final Printer printer = Printers.fake();
-        this.checkEquals(printer.toString(), IndentingPrinterSharedBasic.with(printer, INDENTATION).toString());
-    }
-
-    private IndentingPrinterSharedBasic createPrinter(final Printer printer) {
-        return IndentingPrinterSharedBasic.with(printer, INDENTATION);
-    }
-
-    @Override
-    public Class<IndentingPrinterSharedBasic> type() {
-        return IndentingPrinterSharedBasic.class;
-    }
-
-    @Test
-    public void testWrapNullPrinterFails() {
-        assertThrows(NullPointerException.class, () -> this.createPrinter((Printer) null));
     }
 
     @Test
@@ -337,7 +371,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         final IndentingPrinterSharedBasic printer = this.createPrinter(builder);
         printer.print("line1\n");
         printer.print("line2\n");
-        this.checkEquals("line1\nline2\n", builder.toString());
+        this.toStringAndCheck(
+            builder,
+            "line1\nline2\n"
+        );
     }
 
     @Test
@@ -349,7 +386,7 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.lineStart();
         printer.print("next");
 
-        this.checkEquals("before" + LINE_ENDING + "next",
+        this.toStringAndCheck("before" + LINE_ENDING + "next",
             builder.toString());
     }
 
@@ -360,7 +397,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.lineStart();
         printer.print("after");
 
-        this.checkEquals("after", builder.toString());
+        this.toStringAndCheck(
+            builder,
+            "after"
+        );
     }
 
     @Test
@@ -371,8 +411,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.lineStart();
         printer.print("after");
 
-        this.checkEquals("before" + LINE_ENDING + "after",
-            builder.toString());
+        this.toStringAndCheck(
+            builder,
+            "before" + LINE_ENDING + "after"
+        );
     }
 
     @Test
@@ -382,7 +424,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.print("before");
         printer.lineStart();
 
-        this.checkEquals("before" + LINE_ENDING, printed.toString());
+        this.toStringAndCheck(
+            printed,
+            "before" + LINE_ENDING
+        );
     }
 
     @Test
@@ -393,7 +438,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.lineStart();
         printer.print("next");
 
-        this.checkEquals("before\rnext", printed.toString());
+        this.toStringAndCheck(
+            printed,
+            "before\rnext"
+        );
     }
 
     @Test
@@ -404,7 +452,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.lineStart();
         printer.print("next");
 
-        this.checkEquals("before\nnext", printed.toString());
+        this.toStringAndCheck(
+            printed,
+            "before\nnext"
+        );
     }
 
     @Test
@@ -415,7 +466,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.lineStart();
         printer.print("next");
 
-        this.checkEquals("before\r\nnext", printed.toString());
+        this.toStringAndCheck(
+            printed,
+            "before\r\nnext"
+        );
     }
 
     @Test
@@ -428,7 +482,10 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         printer.lineStart();
         printer.print("next");
 
-        this.checkEquals("before\nnext", printed.toString());
+        this.toStringAndCheck(
+            printed,
+            "before\nnext"
+        );
     }
 
     @Test
@@ -459,7 +516,9 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
 
     @Override
     public IndentingPrinterSharedBasic createPrinter(final StringBuilder builder) {
-        return this.createPrinter(this.createStringBuilderPrinter(builder));
+        return this.createPrinter(
+            this.createStringBuilderPrinter(builder)
+        );
     }
 
     private Printer createStringBuilderPrinter(final StringBuilder printed) {
@@ -467,6 +526,30 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
             printed,
             LINE_ENDING
         );
+    }
+
+    @Test
+    public void testToString() {
+        final Printer printer = Printers.fake();
+        this.toStringAndCheck(
+            IndentingPrinterSharedBasic.with(
+                printer,
+                INDENTATION
+            ),
+            printer.toString()
+        );
+    }
+
+    private IndentingPrinterSharedBasic createPrinter(final Printer printer) {
+        return IndentingPrinterSharedBasic.with(
+            printer,
+            INDENTATION
+        );
+    }
+
+    @Override
+    public Class<IndentingPrinterSharedBasic> type() {
+        return IndentingPrinterSharedBasic.class;
     }
 
     @Override
