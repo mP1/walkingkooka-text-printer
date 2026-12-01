@@ -43,4 +43,14 @@ final class IndentingPrinterSharedBasic extends IndentingPrinterShared {
             indentation
         );
     }
+
+    @Override
+    void resetHangingIndent() {
+        // nop
+    }
+
+    @Override
+    void onNextLine() {
+        // always print the current indentation
+    }
 }

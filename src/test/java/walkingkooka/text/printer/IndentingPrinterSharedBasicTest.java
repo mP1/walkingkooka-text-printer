@@ -18,25 +18,10 @@
 package walkingkooka.text.printer;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.ToStringTesting;
-import walkingkooka.reflect.TypeNameTesting;
+import walkingkooka.text.HasIndentation;
 import walkingkooka.text.Indentation;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<IndentingPrinterSharedBasic> implements IndentingPrinterTesting2<IndentingPrinterSharedBasic>,
-    TypeNameTesting<IndentingPrinterSharedBasic>,
-    ToStringTesting {
-
-    private final static Indentation INDENTATION = Indentation.with(">");
-
-    @Test
-    public void testWithNullPrinterFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> this.createPrinter((Printer) null)
-        );
-    }
+final public class IndentingPrinterSharedBasicTest extends IndentingPrinterSharedTestCase<IndentingPrinterSharedBasic> {
 
     @Test
     public void testPrintWithIndent() {
@@ -380,8 +365,8 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
     @Test
     public void testLineStart() {
         final StringBuilder builder = new StringBuilder();
-        final IndentingPrinterSharedBasic printer = this.createPrinter(Printers.stringBuilder(builder,
-            LINE_ENDING));
+        final IndentingPrinterSharedBasic printer = this.createPrinter(builder);
+
         printer.print("before");
         printer.lineStart();
         printer.print("next");
@@ -488,82 +473,17 @@ final public class IndentingPrinterSharedBasicTest extends PrinterTestCase2<Inde
         );
     }
 
-    @Test
-    public void testIndentation() {
-        final Indentation indentation = Indentation.with("abc");
-
-        final IndentingPrinter printer = this.createPrinter()
-            .indenting(indentation);
-
-        this.indentationAndCheck(
-            printer,
-            Indentation.EMPTY
-        );
-
-        printer.indent();
-        this.indentationAndCheck(
-            printer,
-            indentation
-        );
-
-        printer.indent();
-        printer.indent();
-        this.indentationAndCheck(
-            printer,
-            indentation.repeat(3)
-        );
-    }
-
     @Override
-    public IndentingPrinterSharedBasic createPrinter(final StringBuilder builder) {
-        return this.createPrinter(
-            this.createStringBuilderPrinter(builder)
-        );
-    }
-
-    private Printer createStringBuilderPrinter(final StringBuilder printed) {
-        return Printers.stringBuilder(
-            printed,
-            LINE_ENDING
-        );
-    }
-
-    @Test
-    public void testToString() {
-        final Printer printer = Printers.fake();
-        this.toStringAndCheck(
-            IndentingPrinterSharedBasic.with(
-                printer,
-                INDENTATION
-            ),
-            printer.toString()
-        );
-    }
-
-    private IndentingPrinterSharedBasic createPrinter(final Printer printer) {
+    IndentingPrinterSharedBasic createPrinter(final Printer printer,
+                                              final HasIndentation hasIndentation) {
         return IndentingPrinterSharedBasic.with(
             printer,
-            INDENTATION
+            hasIndentation
         );
     }
 
     @Override
     public Class<IndentingPrinterSharedBasic> type() {
         return IndentingPrinterSharedBasic.class;
-    }
-
-    @Override
-    public String typeNamePrefix() {
-        return IndentingPrinterSharedBasic.class.getSimpleName();
-    }
-
-    @Override
-    public String typeNameSuffix() {
-        return "";
-    }
-
-    @Override
-    public void testTypeNaming() {
-        throw new UnsupportedOperationException();
     }
 }
