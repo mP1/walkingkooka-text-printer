@@ -98,6 +98,8 @@ final class IndentingPrinterBasic implements IndentingPrinter {
         char previous = this.previous;
         int start = 0;
 
+        Indentation indentation = null;
+
         for (int i = 0; i < end; i++) {
             final char c = chars.charAt(i);
 
@@ -105,9 +107,12 @@ final class IndentingPrinterBasic implements IndentingPrinter {
                 if (start != i) {
                     printer.print(chars.subSequence(start, i));
                 }
-                printer.print(
-                    this.indentation()
-                );
+
+                if(null == indentation) {
+                    indentation = this.indentation();
+                }
+
+                printer.print(indentation);
                 start = i;
             }
 
