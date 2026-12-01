@@ -34,7 +34,7 @@ final public class IndentingPrinters implements PublicStaticHelper {
      */
     public static IndentingPrinter printer(final Printer printer,
                                            final HasIndentation indentation) {
-        return IndentingPrinterBasic.with(
+        return IndentingPrinterSharedBasic.with(
             printer,
             indentation
         );

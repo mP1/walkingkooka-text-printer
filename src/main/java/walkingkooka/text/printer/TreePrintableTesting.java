@@ -72,7 +72,7 @@ public interface TreePrintableTesting extends HasIndentationTesting,
             );
         } else {
             final StringBuilder b = new StringBuilder();
-            try (final IndentingPrinterBasic printer = (IndentingPrinterBasic) Printers.stringBuilder(b, textContext.lineEnding()).indenting(textContext.indentation())) {
+            try (final IndentingPrinterSharedBasic printer = (IndentingPrinterSharedBasic) Printers.stringBuilder(b, textContext.lineEnding()).indenting(textContext.indentation())) {
                 printable.printTree(printer);
                 printer.flush();
 
