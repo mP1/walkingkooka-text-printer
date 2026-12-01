@@ -21,18 +21,17 @@ import walkingkooka.text.HasIndentation;
 import walkingkooka.text.Indentation;
 import walkingkooka.text.LineEnding;
 
-import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Adds support for writing text that requires some line formatting functionality such of
  * indentation and starting a new line.
  */
-final class IndentingPrinterBasic implements IndentingPrinter {
+abstract class IndentingPrinterShared implements IndentingPrinter {
 
     private final static char NL = '\n';
     private final static char CR = '\r';
-    private final static char START_OF_NEW_LINE = IndentingPrinterBasic.NL;
+    private final static char START_OF_NEW_LINE = IndentingPrinterShared.NL;
 
     /**
      * The {@link Printer} that is written too.
@@ -60,23 +59,9 @@ final class IndentingPrinterBasic implements IndentingPrinter {
      * Holds the last character to be added.
      */
     private char previous;
-
-    static IndentingPrinterBasic with(final Printer printer,
-                                      final HasIndentation indentation) {
-        Objects.requireNonNull(printer, "printer");
-        Objects.requireNonNull(indentation, "indentation");
-
-        return new IndentingPrinterBasic(
-            printer,
-            indentation
-        );
-    }
-
-    /**
-     * Private constructor use static factory.
-     */
-    private IndentingPrinterBasic(final Printer printer,
-                                  final HasIndentation indentation) {
+    
+    IndentingPrinterShared(final Printer printer,
+                           final HasIndentation indentation) {
         super();
 
         this.printer = printer;
@@ -86,7 +71,7 @@ final class IndentingPrinterBasic implements IndentingPrinter {
     }
 
     @Override
-    public void print(final CharSequence chars) {
+    public final void print(final CharSequence chars) {
         this.printNonNull(null == chars ? "null" : chars);
     }
 
@@ -106,7 +91,7 @@ final class IndentingPrinterBasic implements IndentingPrinter {
         for (int i = 0; i < end; i++) {
             final char c = chars.charAt(i);
 
-            if (IndentingPrinterBasic.NL == previous || ((previous == CR) && (NL != c))) {
+            if (IndentingPrinterShared.NL == previous || ((previous == CR) && (NL != c))) {
                 if (start != i) {
                     printer.print(chars.subSequence(start, i));
                 }
@@ -134,7 +119,7 @@ final class IndentingPrinterBasic implements IndentingPrinter {
     }
 
     @Override
-    public void indent() {
+    public final void indent() {
         this.indentationDepth.incrementAndGet(); // dont care if overflows...
     }
 
@@ -142,7 +127,7 @@ final class IndentingPrinterBasic implements IndentingPrinter {
      * Decreases indentation.
      */
     @Override
-    public void outdent() {
+    public final void outdent() {
         final AtomicInteger depth = this.indentationDepth;
 
         // try and decrement but never underflow below 0
@@ -161,7 +146,7 @@ final class IndentingPrinterBasic implements IndentingPrinter {
     }
 
     @Override
-    public LineEnding lineEnding() {
+    public final LineEnding lineEnding() {
         return this.printer.lineEnding();
     }
 
@@ -169,19 +154,19 @@ final class IndentingPrinterBasic implements IndentingPrinter {
      * Conditionally inserts a EOL guaranteeing the next print will start on a new line.
      */
     @Override
-    public void lineStart() {
+    public final void lineStart() {
         final char previous = this.previous;
-        if ((IndentingPrinterBasic.CR != previous) && (IndentingPrinterBasic.NL != previous)) {
+        if ((IndentingPrinterShared.CR != previous) && (IndentingPrinterShared.NL != previous)) {
             final Printer printer = this.printer;
             printer.print(
                 printer.lineEnding()
             );
-            this.previous = IndentingPrinterBasic.START_OF_NEW_LINE;
+            this.previous = IndentingPrinterShared.START_OF_NEW_LINE;
         }
     }
 
     @Override
-    public Indentation indentation() {
+    public final Indentation indentation() {
         return this.indentation.indentation()
             .repeat(
                 this.indentationDepth()
@@ -189,12 +174,12 @@ final class IndentingPrinterBasic implements IndentingPrinter {
     }
 
     @Override
-    public void flush() {
+    public final void flush() {
         this.printer.flush();
     }
 
     @Override
-    public void close() {
+    public final void close() {
         this.printer.close();
     }
 
@@ -204,7 +189,7 @@ final class IndentingPrinterBasic implements IndentingPrinter {
      * Dumps something meaningful about this {@link IndentingPrinter}.
      */
     @Override
-    public String toString() {
+    public final String toString() {
         return this.printer.toString();
     }
 }
