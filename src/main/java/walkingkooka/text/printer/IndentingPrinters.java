@@ -30,7 +30,7 @@ final public class IndentingPrinters implements PublicStaticHelper {
     }
 
     /**
-     * {@see BasicIndentingPrinter}
+     * {@see IndentingPrinterSharedBasic}
      */
     public static IndentingPrinter printer(final Printer printer,
                                            final HasIndentation indentation) {
