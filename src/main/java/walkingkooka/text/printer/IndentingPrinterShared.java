@@ -21,6 +21,7 @@ import walkingkooka.text.HasIndentation;
 import walkingkooka.text.Indentation;
 import walkingkooka.text.LineEnding;
 
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -64,8 +65,8 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
                            final HasIndentation indentation) {
         super();
 
-        this.printer = printer;
-        this.indentation = indentation;
+        this.printer = Objects.requireNonNull(printer, "printer");
+        this.indentation = Objects.requireNonNull(indentation, "indentation");
         this.previous = START_OF_NEW_LINE;
         this.indentationDepth = new AtomicInteger(0);
     }

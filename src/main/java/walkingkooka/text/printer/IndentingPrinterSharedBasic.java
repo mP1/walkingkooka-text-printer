@@ -19,8 +19,6 @@ package walkingkooka.text.printer;
 
 import walkingkooka.text.HasIndentation;
 
-import java.util.Objects;
-
 /**
  * Adds support for writing text that requires some line formatting functionality such of
  * indentation and starting a new line.
@@ -29,9 +27,6 @@ final class IndentingPrinterSharedBasic extends IndentingPrinterShared {
 
     static IndentingPrinterSharedBasic with(final Printer printer,
                                             final HasIndentation indentation) {
-        Objects.requireNonNull(printer, "printer");
-        Objects.requireNonNull(indentation, "indentation");
-
         return new IndentingPrinterSharedBasic(
             printer,
             indentation
