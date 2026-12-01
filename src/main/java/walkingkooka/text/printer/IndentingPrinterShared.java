@@ -34,33 +34,6 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
     private final static char CR = '\r';
     private final static char START_OF_NEW_LINE = IndentingPrinterShared.NL;
 
-    /**
-     * The {@link Printer} that is written too.
-     */
-    private final Printer printer;
-    /**
-     * This {@link Indentation} is written to each and every new line.
-     */
-    private final HasIndentation indentation;
-
-    /**
-     * The indentation depth that increases with calls to {@link #indent} and decreases with calls to {@link #outdent()}.
-     */
-    private final AtomicInteger indentationDepth;
-
-    // @VisibleForTesting
-    int indentationDepth() {
-        return Math.max(
-            this.indentationDepth.get(),
-            0
-        ); // ensure never underflows
-    }
-
-    /**
-     * Holds the last character to be added.
-     */
-    private char previous;
-    
     IndentingPrinterShared(final Printer printer,
                            final HasIndentation indentation) {
         super();
@@ -119,6 +92,11 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
         }
     }
 
+    /**
+     * Holds the last character to be added.
+     */
+    private char previous;
+
     @Override
     public final void indent() {
         this.indentationDepth.incrementAndGet(); // dont care if overflows...
@@ -144,6 +122,24 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
                 break;
             }
         }
+    }
+
+    /**
+     * This {@link Indentation} is written to each and every new line.
+     */
+    private final HasIndentation indentation;
+
+    /**
+     * The indentation depth that increases with calls to {@link #indent} and decreases with calls to {@link #outdent()}.
+     */
+    private final AtomicInteger indentationDepth;
+
+    // @VisibleForTesting
+    int indentationDepth() {
+        return Math.max(
+            this.indentationDepth.get(),
+            0
+        ); // ensure never underflows
     }
 
     @Override
@@ -183,6 +179,11 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
     public final void close() {
         this.printer.close();
     }
+
+    /**
+     * The {@link Printer} that is written too.
+     */
+    private final Printer printer;
 
     // Object...........................................................................................................
 
