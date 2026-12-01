@@ -42,6 +42,8 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
         this.indentation = Objects.requireNonNull(indentation, "indentation");
         this.previous = START_OF_NEW_LINE;
         this.indentationDepth = new AtomicInteger(0);
+
+        this.lineCounter = 0;
     }
 
     @Override
@@ -60,7 +62,8 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
         char previous = this.previous;
         int start = 0;
 
-        Indentation indentation = null;
+        Indentation firstLineIndentation = null;
+        Indentation notFirstLineIndentation = null;
 
         for (int i = 0; i < end; i++) {
             final char c = chars.charAt(i);
@@ -70,9 +73,31 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
                     printer.print(chars.subSequence(start, i));
                 }
 
-                if(null == indentation) {
-                    indentation = this.indentation();
+                final Indentation indentation;
+
+                if(this instanceof IndentingPrinterSharedBasic) {
+                    firstLineIndentation = null == firstLineIndentation ?
+                        this.indentation() :
+                        firstLineIndentation;
+                    indentation = firstLineIndentation;
+                } else {
+                    if(0 == this.lineCounter) {
+                        firstLineIndentation = null == firstLineIndentation ?
+                            this.indentation() :
+                            firstLineIndentation;
+                        indentation = firstLineIndentation;
+                    } else {
+                        notFirstLineIndentation = null == notFirstLineIndentation ?
+                            this.indentation.indentation()
+                                .repeat(
+                                    this.indentationDepth() + 1
+                                ) :
+                            notFirstLineIndentation;
+                        indentation = notFirstLineIndentation;
+                    }
                 }
+
+                this.onNextLine();
 
                 printer.print(indentation);
                 start = i;
@@ -96,6 +121,8 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
      * Holds the last character to be added.
      */
     private char previous;
+
+    abstract void onNextLine();
 
     @Override
     public final void indent() {
@@ -147,6 +174,8 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
         return this.printer.lineEnding();
     }
 
+    int lineCounter;
+
     /**
      * Conditionally inserts a EOL guaranteeing the next print will start on a new line.
      */
@@ -157,7 +186,10 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
             this.println();
             this.previous = IndentingPrinterShared.START_OF_NEW_LINE;
         }
+        this.resetHangingIndent();
     }
+
+    abstract void resetHangingIndent();
 
     @Override
     public final Indentation indentation() {
