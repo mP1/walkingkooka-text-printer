@@ -154,10 +154,7 @@ abstract class IndentingPrinterShared implements IndentingPrinter {
     public final void lineStart() {
         final char previous = this.previous;
         if ((IndentingPrinterShared.CR != previous) && (IndentingPrinterShared.NL != previous)) {
-            final Printer printer = this.printer;
-            printer.print(
-                printer.lineEnding()
-            );
+            this.println();
             this.previous = IndentingPrinterShared.START_OF_NEW_LINE;
         }
     }
