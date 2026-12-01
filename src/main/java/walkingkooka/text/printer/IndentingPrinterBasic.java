@@ -66,7 +66,10 @@ final class IndentingPrinterBasic implements IndentingPrinter {
         Objects.requireNonNull(printer, "printer");
         Objects.requireNonNull(indentation, "indentation");
 
-        return new IndentingPrinterBasic(printer, indentation);
+        return new IndentingPrinterBasic(
+            printer,
+            indentation
+        );
     }
 
     /**
@@ -84,13 +87,13 @@ final class IndentingPrinterBasic implements IndentingPrinter {
 
     @Override
     public void print(final CharSequence chars) {
-        this.print0(null == chars ? "null" : chars);
+        this.printNonNull(null == chars ? "null" : chars);
     }
 
     /**
      * Assumes that chars is not null.
      */
-    private void print0(final CharSequence chars) {
+    private void printNonNull(final CharSequence chars) {
         final Printer printer = this.printer;
         final int end = chars.length();
 
@@ -121,7 +124,12 @@ final class IndentingPrinterBasic implements IndentingPrinter {
         this.previous = previous;
 
         if (start != end) {
-            printer.print(chars.subSequence(start, end));
+            printer.print(
+                chars.subSequence(
+                    start,
+                    end
+                )
+            );
         }
     }
 
@@ -165,7 +173,9 @@ final class IndentingPrinterBasic implements IndentingPrinter {
         final char previous = this.previous;
         if ((IndentingPrinterBasic.CR != previous) && (IndentingPrinterBasic.NL != previous)) {
             final Printer printer = this.printer;
-            printer.print(printer.lineEnding());
+            printer.print(
+                printer.lineEnding()
+            );
             this.previous = IndentingPrinterBasic.START_OF_NEW_LINE;
         }
     }
@@ -187,6 +197,8 @@ final class IndentingPrinterBasic implements IndentingPrinter {
     public void close() {
         this.printer.close();
     }
+
+    // Object...........................................................................................................
 
     /**
      * Dumps something meaningful about this {@link IndentingPrinter}.
