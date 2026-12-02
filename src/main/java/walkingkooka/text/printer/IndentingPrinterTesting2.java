@@ -19,7 +19,8 @@ package walkingkooka.text.printer;
 
 import org.junit.jupiter.api.Test;
 
-public interface IndentingPrinterTesting2<P extends IndentingPrinter> extends PrinterTesting3<P> {
+public interface IndentingPrinterTesting2<P extends IndentingPrinter> extends IndentingPrinterTesting,
+    PrinterTesting3<P> {
 
     // tests
 
